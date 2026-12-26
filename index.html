@@ -101,6 +101,9 @@ nav.main a:hover{color:#fff;background:var(--panel2)}
 .cat-tile span{display:block;font-size:11px;margin-top:3px;font-weight:600}
 .cat-tile.on{border-color:transparent;background:var(--grad);color:#fff;box-shadow:0 8px 26px rgba(139,61,255,.5)}
 .cat-tile.on span{color:rgba(255,255,255,.85)}
+.cat-tile span.arr{display:inline;color:var(--cyan);font-weight:900;font-size:15px;margin:0}
+.cat-tile.on span.arr{color:#fff}
+.side-arrow{flex:none;color:var(--cyan);font-weight:900;font-size:22px;line-height:1;margin-left:10px}
 .cat-banner{margin-top:22px;border:1.5px solid var(--line2);border-radius:24px;padding:clamp(20px,4vw,34px);background:linear-gradient(115deg,rgba(13,6,52,.95),rgba(63,12,110,.85));display:none}
 .cat-banner.show{display:block}
 .cat-banner h1{font-size:clamp(34px,6vw,54px);font-weight:900;font-style:italic;line-height:1}
@@ -599,7 +602,7 @@ html[data-theme="light"] .avatar-opt .pick{border-color:#fff}
         <span class="pill">⚡ WEEKEND OFFER · LIMITED TIME</span>
         <h1 class="slogan">Deal Pakki,<br>Price Chhoti — <span class="under">Everything Under ₹499</span></h1>
         <p class="sub">Men, Women, Kids clothes, Toys, Accessories aur Digital Packs — har category mein fresh deals, sab ₹499 ya usse kam.</p>
-        <p class="deal-count-line"><span>150+</span> deals live · Weekend digital packs from <span>₹31</span></p>
+        <p class="deal-count-line">Weekend digital packs from <span>₹31</span></p>
         <div class="count" aria-label="Offer countdown">
           <div class="cell"><b id="cdD">00</b><span>Days</span></div><span class="sep">:</span>
           <div class="cell"><b id="cdH">00</b><span>Hrs</span></div><span class="sep">:</span>
@@ -620,12 +623,12 @@ html[data-theme="light"] .avatar-opt .pick{border-color:#fff}
 
   <!-- CATEGORIES — below the Weekend Offer banner -->
   <nav class="catnav" id="categories" aria-label="Categories">
-    <button class="cat-tile" data-cat="men" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg><b>Men</b><span>30 deals · Fashion</span></button>
-    <button class="cat-tile" data-cat="women" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 3.5-6 7-6s6 2 7 6"/></svg><b>Women</b><span>30 deals · Beauty</span></button>
-    <button class="cat-tile" data-cat="kids" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.4c1.4.8 2.3 2.3 2.7 4.6"/></svg><b>Kids</b><span>30 deals · Clothes</span></button>
-    <button class="cat-tile" data-cat="toys" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><rect x="8" y="3" width="8" height="8" rx="1.5"/></svg><b>Toys</b><span>30 deals · Only Toys</span></button>
-    <button class="cat-tile" data-cat="accessories" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M9.5 7.5 10.5 3h3l1 4.5M9.5 16.5l1 4.5h3l1-4.5"/></svg><b>Accessories</b><span>30 deals · Style</span></button>
-    <button class="cat-tile" data-cat="digital" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18.5h4M9 7l2 2-2 2M13.5 11.5H16"/></svg><b>Digital Packs</b><span>5 packs · Instant</span></button>
+    <button class="cat-tile" data-cat="men" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg><b>Men</b><span>Fashion <span class="arr" aria-hidden="true">›</span></span></button>
+    <button class="cat-tile" data-cat="women" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 3.5-6 7-6s6 2 7 6"/></svg><b>Women</b><span>Beauty <span class="arr" aria-hidden="true">›</span></span></button>
+    <button class="cat-tile" data-cat="kids" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.4c1.4.8 2.3 2.3 2.7 4.6"/></svg><b>Kids</b><span>Clothes <span class="arr" aria-hidden="true">›</span></span></button>
+    <button class="cat-tile" data-cat="toys" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><rect x="8" y="3" width="8" height="8" rx="1.5"/></svg><b>Toys</b><span>Only Toys <span class="arr" aria-hidden="true">›</span></span></button>
+    <button class="cat-tile" data-cat="accessories" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M9.5 7.5 10.5 3h3l1 4.5M9.5 16.5l1 4.5h3l1-4.5"/></svg><b>Accessories</b><span>Style <span class="arr" aria-hidden="true">›</span></span></button>
+    <button class="cat-tile" data-cat="digital" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18.5h4M9 7l2 2-2 2M13.5 11.5H16"/></svg><b>Digital Packs</b><span>Instant <span class="arr" aria-hidden="true">›</span></span></button>
   </nav>
 
 
@@ -815,12 +818,12 @@ html[data-theme="light"] .avatar-opt .pick{border-color:#fff}
     <button class="side-link" data-side="offers" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Today's Offers<small>Weekend</small></button>
 
     <p class="side-h">Categories</p>
-    <button class="side-link" data-side-cat="men" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg>Men<small>30 deals</small></button>
-    <button class="side-link" data-side-cat="women" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 3.5-6 7-6s6 2 7 6"/></svg>Women<small>30 deals</small></button>
-    <button class="side-link" data-side-cat="kids" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.4c1.4.8 2.3 2.3 2.7 4.6"/></svg>Kids Clothes<small>30 deals</small></button>
-    <button class="side-link" data-side-cat="toys" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><rect x="8" y="3" width="8" height="8" rx="1.5"/></svg>Toys<small>30 deals</small></button>
-    <button class="side-link" data-side-cat="accessories" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M9.5 7.5 10.5 3h3l1 4.5M9.5 16.5l1 4.5h3l1-4.5"/></svg>Accessories<small>30 deals</small></button>
-    <button class="side-link" data-side-cat="digital" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18.5h4M9 7l2 2-2 2M13.5 11.5H16"/></svg>Digital Packs<small>5 packs</small></button>
+    <button class="side-link" data-side-cat="men" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg>Men<small>Fashion</small><span class="side-arrow" aria-hidden="true">›</span></button>
+    <button class="side-link" data-side-cat="women" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 3.5-6 7-6s6 2 7 6"/></svg>Women<small>Beauty</small><span class="side-arrow" aria-hidden="true">›</span></button>
+    <button class="side-link" data-side-cat="kids" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.4c1.4.8 2.3 2.3 2.7 4.6"/></svg>Kids Clothes<small>Boys &amp; Girls</small><span class="side-arrow" aria-hidden="true">›</span></button>
+    <button class="side-link" data-side-cat="toys" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><rect x="8" y="3" width="8" height="8" rx="1.5"/></svg>Toys<small>Only Toys</small><span class="side-arrow" aria-hidden="true">›</span></button>
+    <button class="side-link" data-side-cat="accessories" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M9.5 7.5 10.5 3h3l1 4.5M9.5 16.5l1 4.5h3l1-4.5"/></svg>Accessories<small>Style</small><span class="side-arrow" aria-hidden="true">›</span></button>
+    <button class="side-link" data-side-cat="digital" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18.5h4M9 7l2 2-2 2M13.5 11.5H16"/></svg>Digital Packs<small>Instant</small><span class="side-arrow" aria-hidden="true">›</span></button>
 
     <p class="side-h">DealHunter</p>
     <button class="side-link" data-side="about" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></svg>About Us</button>
@@ -862,12 +865,12 @@ function waLink(msg){ return WA + encodeURIComponent(msg); }
 var CATS = {
   offers:{title:'🔥 Today\'s <span class="grad-text">Offers</span>', desc:"Weekend digital offers — tap any offer to see its full details.", pill:"OFFERS", banner:"Offers"},
   all:{title:'All <span class="grad-text">Deals</span>', desc:"Deal Pakki, Price Chhoti — Everything Under ₹499. Search kisi bhi category ki deal yahan milegi.", pill:"ALL DEALS", banner:"All Deals"},
-  men:{title:'Men <span class="grad-text">Deals</span>', desc:"30 men deals — football aur cricket jerseys, T-shirts, shirts aur shorts. Sab kuch ₹499 ya usse kam.", pill:"MEN · 30 DEALS · UNDER ₹499", banner:"Men"},
-  women:{title:'Women <span class="grad-text">Deals</span>', desc:"30 women deals — lipstick, kajal, compact, skincare, kurti aur saree. Sab kuch ₹499 ya usse kam.", pill:"WOMEN · 30 DEALS · UNDER ₹499", banner:"Women"},
-  kids:{title:'Kids <span class="grad-text">Clothes</span>', desc:"30 kids deals — sirf bachchon ke kapde aur fashion: T-shirts, dresses, lehenga, sets aur jeans. Toys yahan nahi, wo Toys category mein hain.", pill:"KIDS CLOTHES · 30 DEALS · UNDER ₹499", banner:"Kids"},
-  toys:{title:'Toys <span class="grad-text">Deals</span>', desc:"30 toy deals — sirf toys: RC cars, teddy, building blocks, dolls, board games aur puzzles. Kapde yahan nahi, wo Kids category mein hain.", pill:"TOYS · 30 DEALS · UNDER ₹499", banner:"Toys"},
-  accessories:{title:'Accessories <span class="grad-text">Deals</span>', desc:"30 accessories deals — watches, sunglasses, wallets, belts, bags, earbuds aur jewellery. Sab kuch ₹499 ya usse kam.", pill:"ACCESSORIES · 30 DEALS · UNDER ₹499", banner:"Accessories"},
-  digital:{title:'Digital <span class="grad-text">Packs</span>', desc:"5 digital packs, delivered straight to your phone after payment — mehndi, makeup and template packs. Sab ₹499 ya usse kam.", pill:"DIGITAL · 5 PACKS · INSTANT", banner:"Digital Packs"}
+  men:{title:'Men <span class="grad-text">Deals</span>', desc:"Football aur cricket jerseys, T-shirts, shirts aur shorts. Sab kuch ₹499 ya usse kam.", pill:"MEN · UNDER ₹499", banner:"Men"},
+  women:{title:'Women <span class="grad-text">Deals</span>', desc:"Lipstick, kajal, compact, skincare, kurti aur saree. Sab kuch ₹499 ya usse kam.", pill:"WOMEN · UNDER ₹499", banner:"Women"},
+  kids:{title:'Kids <span class="grad-text">Clothes</span>', desc:"Sirf bachchon ke kapde aur fashion: T-shirts, dresses, lehenga, sets aur jeans. Toys yahan nahi, wo Toys category mein hain.", pill:"KIDS CLOTHES · UNDER ₹499", banner:"Kids"},
+  toys:{title:'Toys <span class="grad-text">Deals</span>', desc:"Sirf toys: RC cars, teddy, building blocks, dolls, board games aur puzzles. Kapde yahan nahi, wo Kids category mein hain.", pill:"TOYS · UNDER ₹499", banner:"Toys"},
+  accessories:{title:'Accessories <span class="grad-text">Deals</span>', desc:"Watches, sunglasses, wallets, belts, bags, earbuds aur jewellery. Sab kuch ₹499 ya usse kam.", pill:"ACCESSORIES · UNDER ₹499", banner:"Accessories"},
+  digital:{title:'Digital <span class="grad-text">Packs</span>', desc:"Digital packs, delivered straight to your phone after payment — mehndi, makeup and template packs. Sab ₹499 ya usse kam.", pill:"DIGITAL · INSTANT", banner:"Digital Packs"}
 };
 /* 30 deals per category (Men / Women / Kids Clothes / Toys / Accessories),
    no repeats. Source list: dealhunter-website-deals.json — to update a deal,
@@ -931,10 +934,9 @@ function renderPacks(){
   var rc = document.getElementById("resultCount");
   if (isHome){ rc.textContent = ""; }
   else if (query){
-    rc.innerHTML = "<b>" + list.length + (list.length === 1 ? " deal" : " deals") + "</b> found" +
-      "" + " for &ldquo;" + escHtml(query) + "&rdquo;";
+    rc.innerHTML = "Results for &ldquo;<b>" + escHtml(query) + "</b>&rdquo;";
   } else {
-    rc.innerHTML = "<b>" + list.length + (list.length === 1 ? " deal" : " deals") + "</b> · Deal Pakki, Price Chhoti — Everything Under ₹499";
+    rc.innerHTML = "<b>Deal Pakki, Price Chhoti</b> — Everything Under ₹499";
   }
   grid.className = "packs" + (activeCat === "digital" || activeCat === "offers" ? "" : " deal-grid");
   grid.innerHTML = list.map(function(p){
@@ -1286,6 +1288,35 @@ function requireAuth(){
   showErr("Sign-in service could not load. Please check your internet connection, refresh the page and try again.");
   return false;
 }
+/* Verification / password-reset emails ke baad customer wahi Firebase
+   page par ruk na jaye — email ke link ke baad "Continue" dabate hi
+   woh seedha DealHunter website par aaye aur Sign In form khul jaye.
+   Isiliye dono emails mein actionCodeSettings ka continue URL website
+   ka address hai, saath mein ?verified=1 / ?login=1 param (neeche
+   page khulte hi param dekh kar Sign In khulta hai).
+   Agar Firebase Console mein yeh domain abhi authorized nahi hai to
+   continue-URL wala email fail ho sakta hai — us haal mein bina
+   continue URL ke email dobara bhej dete hain, taaki email ruke nahi. */
+var AUTH_CONTINUE_BASE = "https://dealhunterdeals.github.io/";
+function emailActionSettings(param){
+  return {url: AUTH_CONTINUE_BASE + "?" + param + "=1", handleCodeInApp: false};
+}
+function isContinueUrlError(e){
+  var code = (e && e.code) || "";
+  return code === "auth/unauthorized-continue-uri" || code === "auth/invalid-continue-uri" || code === "auth/missing-continue-uri";
+}
+function sendVerificationEmail(user){
+  return user.sendEmailVerification(emailActionSettings("verified")).catch(function(e){
+    if (isContinueUrlError(e)) return user.sendEmailVerification();
+    throw e;
+  });
+}
+function sendResetEmail(email){
+  return fbAuth.sendPasswordResetEmail(email, emailActionSettings("login")).catch(function(e){
+    if (isContinueUrlError(e)) return fbAuth.sendPasswordResetEmail(email);
+    throw e;
+  });
+}
 function setSteps(step, total, label){
   var dots = document.querySelectorAll("#stepDots i");
   for (var i = 0; i < dots.length; i++){
@@ -1447,7 +1478,7 @@ function viewSignup(){
       }).then(function(profileSaved){
         state.profileSaved = profileSaved;
         setBusy(btn, true, "Sending verification email…");
-        return user.sendEmailVerification().then(function(){ return true; }).catch(function(){ return false; });
+        return sendVerificationEmail(user).then(function(){ return true; }).catch(function(){ return false; });
       }).then(function(mailSent){
         viewVerifyEmail(mailSent
           ? ""
@@ -1471,7 +1502,7 @@ function viewVerifyEmail(notice){
     '<div class="verify-box">' +
     '<div class="mail-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>' +
     '<p>Humne <b>' + esc(state.email || "your email") + '</b> par ek verification link bheja hai.<br>' +
-    'Email kholo, <b>DealHunter</b> ke email mein verification link par tap karo, phir yahan wapas aakar neeche wala button dabao.</p>' +
+    'Email kholo, <b>DealHunter</b> ke email mein verification link par tap karo. Verify hone ke baad wahan <b>Continue</b> dabao — tum seedha DealHunter ke <b>Login page</b> par aa jaoge, wahan apne email aur password se Sign In kar lena.</p>' +
     '<p style="margin-top:10px;font-size:13.5px">Email nahi dikha? Spam / Promotions folder bhi check karo. Link kuch der mein expire ho sakta hai — zaroorat pade to dobara bhejo.</p>' +
     '</div>' +
     '<button class="btn btn-grad" id="veDone">I\'ve Verified My Email ✓</button>' +
@@ -1483,7 +1514,7 @@ function viewVerifyEmail(notice){
     var user = fbAuth && fbAuth.currentUser;
     if (!user){ showErr("Please sign in with your email and password first, then we can resend the verification email."); return; }
     clearErr(); btn.disabled = true; btn.textContent = "Sending…";
-    user.sendEmailVerification().then(function(){
+    sendVerificationEmail(user).then(function(){
       authSub.textContent = "New verification link sent to " + (state.email || user.email);
       var left = 30;
       btn.textContent = "Resend Verification Email (" + left + "s)";
@@ -1584,11 +1615,11 @@ function viewForgot(){
     state.email = email;
     if (!requireAuth()) return;
     clearErr(); setBusy(btn, true, "Sending reset link…");
-    fbAuth.sendPasswordResetEmail(email).then(function(){
+    sendResetEmail(email).then(function(){
       title.textContent = "Check Your Email";
       authSub.textContent = "Password reset link sent";
       body.innerHTML = '<div class="success"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m4.5 12.5 5 5 10-11"/></svg></div>' +
-        '<h4>Reset link sent ✓</h4><p>We have sent a password reset link to <b style="color:#fff">' + esc(email) + '</b>. Open that email, tap the link and set your new password. If you do not see it in a few minutes, check your Spam / Promotions folder.</p>' +
+        '<h4>Reset link sent ✓</h4><p>We have sent a password reset link to <b style="color:#fff">' + esc(email) + '</b>. Open that email, tap the link and set your new password. After that, tap <b style="color:#fff">Continue</b> — you will come straight back to the DealHunter login page to sign in with your new password. If you do not see it in a few minutes, check your Spam / Promotions folder.</p>' +
         '<button class="btn btn-grad" id="fpDone">Back to Sign In</button></div>';
       document.getElementById("fpDone").addEventListener("click", viewSignin);
     }).catch(function(e){
@@ -1843,6 +1874,28 @@ document.getElementById("sideEditProfile").addEventListener("click", openProfile
 document.getElementById("profileClose").addEventListener("click", closeProfile);
 profileOverlay.addEventListener("click", function(e){ if (e.target === profileOverlay) closeProfile(); });
 renderSidebarAuth();
+
+/* Email verify / password reset ke baad customer continue URL se
+   ?verified=1 ya ?login=1 ke saath website par aata hai — page khulte
+   hi seedha Sign In form khol do, taaki woh kahin atke nahi. Param
+   URL se hata dete hain taaki refresh par form dobara na khule.
+   (Script ke end mein hai taaki sidebar/auth sab ready ho.) */
+(function(){
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var verified = params.has("verified");
+    var login = params.has("login");
+    if (!verified && !login) return;
+    params.delete("verified"); params.delete("login");
+    var rest = params.toString();
+    if (window.history && window.history.replaceState)
+      window.history.replaceState(null, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
+    openAuth("signin");
+    authSub.textContent = verified
+      ? "Email verify ho gaya ✓ Ab apne email aur password se Sign In karo."
+      : "Password reset ho gaya ✓ Ab apne naye password se Sign In karo.";
+  } catch (e) {}
+})();
 </script>
 <script>
 /* Light/Dark button: customer ki choice browser mein save rehti hai aur
