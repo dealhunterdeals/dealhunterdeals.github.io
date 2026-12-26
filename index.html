@@ -29,7 +29,7 @@ body{
     radial-gradient(700px 500px at 105% 62%, rgba(255,46,166,.14), transparent 60%),
     linear-gradient(180deg,var(--bg2),var(--bg) 340px);
   min-height:100vh; overflow-x:hidden;
-  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
 }
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -205,15 +205,6 @@ footer{margin-top:60px;border-top:1px solid rgba(140,120,255,.22);background:rgb
 .foot ul a:hover{color:#fff}
 .copy{border-top:1px solid rgba(140,120,255,.16);padding:16px 0;color:var(--dim);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 
-/* ---------- sticky order bar ---------- */
-.orderbar{position:fixed;left:12px;right:12px;z-index:60;bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-  max-width:760px;margin-inline:auto;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;border-radius:999px;
-  background:linear-gradient(92deg,#0c9c46,#1fd65f 60%,#37e87e);color:#04160a;box-shadow:0 16px 44px rgba(20,200,90,.45),0 0 0 1.5px rgba(255,255,255,.35)}
-.orderbar .wa-ic{width:40px;height:40px;flex:none;color:#fff}
-.orderbar .wa-ic svg{width:100%;height:100%}
-.orderbar b{font-size:18px;display:block;line-height:1.15}
-.orderbar span{font-size:13px;font-weight:600;opacity:.75}
-.orderbar .arrow{margin-left:auto;flex:none;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;font-size:23px;font-weight:900;color:#fff}
 
 
 
@@ -298,8 +289,12 @@ label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 7px;color:#e6
 .success p{color:var(--muted);line-height:1.6;margin:0}
 .hidden{display:none!important}
 .sheet .btn:disabled,.linkrow button:disabled{opacity:.55;cursor:wait}
-#recaptcha-container{margin-top:6px}
-.grecaptcha-badge{z-index:200!important}
+.name-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.name-grid label.f{margin-top:14px}
+#recaptcha-container{height:0;overflow:hidden}
+.grecaptcha-badge{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.recaptcha-note{color:var(--dim);font-size:11px;line-height:1.45;text-align:center;margin:14px 8px 0}
+.recaptcha-note a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 
 @media (max-width:920px){
   nav.main{display:none}
@@ -326,7 +321,6 @@ label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 7px;color:#e6
   .pack .thumb{aspect-ratio:16/10}
   .trust{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr}
-  .orderbar b{font-size:16.5px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -377,7 +371,6 @@ label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 7px;color:#e6
         </div>
         <div class="hero-cta">
           <button class="btn btn-grad" id="heroGrab" type="button">See Today's Offers →</button>
-          <a class="btn btn-wa" href="https://wa.me/917574007721?text=Hi%20DealHunter!%20Please%20send%20me%20today%27s%20Weekend%20Offers." target="_blank" rel="noopener">WhatsApp Order</a>
         </div>
       </div>
       <div class="hero-media">
@@ -560,11 +553,6 @@ label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 7px;color:#e6
   </div>
 </footer>
 
-<a class="orderbar" href="https://wa.me/917574007721?text=Hi%20DealHunter!%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Order on WhatsApp">
-  <span class="wa-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.97 3.86zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.07-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.17-.06-.11-.23-.17-.48-.29z"/></svg></span>
-  <span><b>Order on WhatsApp</b><span>Get instant deals on chat</span></span>
-  <span class="arrow">→</span>
-</a>
 
 <!-- PRODUCT DETAIL -->
 <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-label="Product details">
@@ -612,6 +600,7 @@ label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 7px;color:#e6
     <div class="err" id="authErr" style="margin:0 0 6px"></div>
     <div id="authBody"></div>
     <div id="recaptcha-container"></div>
+    <p class="recaptcha-note">Protected by reCAPTCHA · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a></p>
   </div>
 </div>
 
@@ -1000,7 +989,7 @@ function tick(){
 tick(); setInterval(tick, 1000);
 
 /* ---------------- AUTH (Firebase live) ----------------
-   Registration: Name + Email + Phone + Password (all mandatory)
+   Registration: First Name + Last Name + Email + Phone + Password (all mandatory)
    -> real SMS OTP to the phone (Firebase Phone Auth + reCAPTCHA)
    -> on OTP verify, the email/password credential is linked to the
       same account, so sign-in works with BOTH email+password and
@@ -1056,7 +1045,7 @@ function fbErr(e){
     "auth/quota-exceeded": "SMS limit reached for now. Please try again after some time, or sign in with email and password.",
     "auth/captcha-check-failed": "Security check (reCAPTCHA) failed. Please try again.",
     "auth/unauthorized-domain": "This website domain is not authorized in Firebase yet. Please add this domain in Firebase Console → Authentication → Settings → Authorized domains, then try again.",
-    "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase yet. Please enable Phone and Email/Password in Firebase Console → Authentication → Sign-in method.",
+    "auth/operation-not-allowed": "Sign-in is temporarily unavailable. Please try again after some time, or contact DealHunter support on WhatsApp.",
     "auth/email-already-in-use": "This email is already registered. Please sign in with your email and password, or use Forgot Password.",
     "auth/credential-already-in-use": "This email is already registered with another account. Please sign in with that email, or register with a different email.",
     "auth/provider-already-linked": "This account is already registered. Please sign in instead.",
@@ -1243,38 +1232,45 @@ if (fbAuth){
   });
 }
 
-/* SIGN UP: Name + Email + Phone + Password (all mandatory)
+/* SIGN UP: First Name + Last Name + Email + Phone + Password (all mandatory)
    -> SMS OTP to phone -> verify -> link email/password to same account */
 function viewSignup(){
   var keep = state.mode === "signup" ? state : {};
-  state = {mode:"signup", name:keep.name || "", email:keep.email || "", phone:keep.phone || ""};
+  state = {mode:"signup", firstName:keep.firstName || "", lastName:keep.lastName || "", name:keep.name || "", email:keep.email || "", phone:keep.phone || ""};
   setTabs("signup"); clearErr();
   title.textContent = pendingBuy ? "Register to Continue" : "Create Your Account";
   authSub.textContent = pendingBuy
     ? "Register first — then our ProVibe store opens here for " + pendingBuy.name + " (" + pendingBuy.price + ")."
-    : "Create your account — all 4 fields are required";
-  setSteps(1, 3, "Step 1 of 3 · Fill all 4 fields");
+    : "Create your account — all 5 fields are required";
+  setSteps(1, 3, "Step 1 of 3 · Fill all 5 fields");
   body.innerHTML =
-    '<label class="f" for="suName">Customer Name *</label>' +
-    '<div class="inp"><input id="suName" type="text" autocomplete="name" required aria-required="true" placeholder="Enter your full name" value="' + esc(state.name) + '"></div>' +
+    '<div class="name-grid">' +
+      '<div><label class="f" for="suFirstName">First Name *</label>' +
+      '<div class="inp"><input id="suFirstName" type="text" autocomplete="given-name" required aria-required="true" placeholder="First name" value="' + esc(state.firstName) + '"></div></div>' +
+      '<div><label class="f" for="suLastName">Last Name *</label>' +
+      '<div class="inp"><input id="suLastName" type="text" autocomplete="family-name" required aria-required="true" placeholder="Last name" value="' + esc(state.lastName) + '"></div></div>' +
+    '</div>' +
     '<label class="f" for="suEmail">Email *</label>' +
     '<div class="inp"><input id="suEmail" type="email" inputmode="email" autocomplete="email" required aria-required="true" placeholder="you@email.com" value="' + esc(state.email) + '"></div>' +
     '<label class="f" for="suPhone">Phone Number *</label>' +
     '<div class="inp"><span class="pre">+91</span><input id="suPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required aria-required="true" placeholder="10-digit mobile number" value="' + esc(state.phone) + '"></div>' +
     '<label class="f" for="suPw">Password *</label>' +
     '<div class="inp"><input id="suPw" type="password" autocomplete="new-password" required aria-required="true" placeholder="At least 6 characters"></div>' +
-    '<p style="color:var(--dim);font-size:13px;line-height:1.5;margin:12px 2px 0">* All 4 fields are mandatory. A real OTP will be sent by SMS to your phone number for verification. After registration you can sign in with your email + password or with a mobile OTP.</p>' +
+    '<p style="color:var(--dim);font-size:13px;line-height:1.5;margin:12px 2px 0">* All 5 fields are mandatory. A real OTP will be sent by SMS to your phone number for verification. After registration you can sign in with your email + password or with a mobile OTP.</p>' +
     '<button class="btn btn-grad" id="suSend">Register &amp; Send OTP →</button>' +
     '<div class="linkrow"><span style="color:var(--muted);font-weight:600">Already have an account?</span><button id="goSignin">Sign In</button></div>';
   document.getElementById("goSignin").addEventListener("click", viewSignin);
   document.getElementById("suSend").addEventListener("click", function(){
     var btn = this;
-    var name = document.getElementById("suName").value.trim();
+    var firstName = document.getElementById("suFirstName").value.trim();
+    var lastName = document.getElementById("suLastName").value.trim();
+    var name = (firstName + " " + lastName).trim();
     var email = document.getElementById("suEmail").value.trim().toLowerCase();
     var phone = normalizePhone(document.getElementById("suPhone").value);
     var pw = document.getElementById("suPw").value;
-    state.name = name; state.email = email; state.phone = phone;
-    if (name.length < 2){ showErr("Customer Name is required. Please enter your full name."); document.getElementById("suName").focus(); return; }
+    state.firstName = firstName; state.lastName = lastName; state.name = name; state.email = email; state.phone = phone;
+    if (!firstName){ showErr("First Name is required. Please enter your first name."); document.getElementById("suFirstName").focus(); return; }
+    if (!lastName){ showErr("Last Name is required. Please enter your last name."); document.getElementById("suLastName").focus(); return; }
     if (!validEmail(email)){ showErr("A valid Email is required, like you@email.com."); document.getElementById("suEmail").focus(); return; }
     if (!validPhone(phone)){ showErr("A valid 10-digit Phone Number is required."); document.getElementById("suPhone").focus(); return; }
     if (pw.length < 6){ showErr("Password is required and must be at least 6 characters."); document.getElementById("suPw").focus(); return; }
@@ -1465,9 +1461,9 @@ function viewSigninOtp(){
         return user.delete().catch(function(){ return fbAuth.signOut(); }).then(function(){
           state.suppressAuthUI = false;
           setLoggedOut();
-          state = {mode:"signup", name:"", email:"", phone:phone};
+          state = {mode:"signup", firstName:"", lastName:"", name:"", email:"", phone:phone};
           viewSignup();
-          showErr("No DealHunter account found for this phone number. Please complete registration first — name, email, phone and password are all required.");
+          showErr("No DealHunter account found for this phone number. Please complete registration first — first name, last name, email, phone and password are all required.");
         });
       }
       state.suppressAuthUI = false;
