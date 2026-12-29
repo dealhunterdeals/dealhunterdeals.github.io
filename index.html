@@ -46,6 +46,7 @@
   --cyan:#00e5ff; --blue:#3d7bff; --violet:#8b3dff; --pink:#ff2ea6; --green:#22e06c; --wa:#16c75a;
   --grad:linear-gradient(92deg,var(--cyan),var(--blue) 38%,var(--violet) 68%,var(--pink));
   --radius:22px;
+  --bottom-padding:24px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -865,7 +866,7 @@ var ITEMS = DEALS.concat(HOT_DEALS).concat(DIGITAL_ITEMS);
 
 var grid = document.getElementById("packGrid");
 var emptyState = document.getElementById("emptyState");
-var wishlist = {};
+var wishlist = {}; try { (JSON.parse(localStorage.getItem("dealhunter_wishlist") || "[]") || []).forEach(function(id){ wishlist[id] = true; }); } catch (e) {}
 var activeCat = "home", query = "";   /* "home" = homepage: banner only, no offers list (categories are in the sidebar menu) */
 
 function escHtml(v){
@@ -946,6 +947,7 @@ function bindCards(container){
       e.stopPropagation();
       var id = this.getAttribute("data-wish");
       wishlist[id] = !wishlist[id];
+       try { localStorage.setItem("dealhunter_wishlist", JSON.stringify(Object.keys(wishlist).filter(function(k){ return wishlist[k]; }))); } catch (e) {}
       this.classList.toggle("on", !!wishlist[id]);
       updateWish();
     });
@@ -1042,6 +1044,7 @@ document.getElementById("searchForm").addEventListener("submit", function(e){
 renderPacks();
 document.getElementById("hotGrid").innerHTML = HOT_DEALS.map(cardHtml).join("");
 bindCards(document.getElementById("hotGrid"));
+updateWish();
 
 
 
